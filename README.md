@@ -2,6 +2,18 @@
 
 English | [עברית](#עברית)
 
+<!-- community-links:start -->
+> [!TIP]
+> **💬 Apple Home Israel · בית חכם – the smart-home community on WhatsApp**
+> Get help with setup, ask questions, share ideas, and be the first to hear about new plugins and updates.
+>
+> [![Join the WhatsApp community](https://img.shields.io/badge/WhatsApp-Join%20the%20community-25D366?logo=whatsapp&logoColor=white&style=for-the-badge)](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) [![Follow the WhatsApp channel](https://img.shields.io/badge/WhatsApp-Follow%20the%20channel-128C7E?logo=whatsapp&logoColor=white&style=for-the-badge)](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+>
+> **💬 קהילת בית חכם – Apple Home Israel בוואטסאפ**
+> עזרה בהתקנה, שאלות, רעיונות לאוטומציות – והכי חשוב: שומעים ראשונים על פלאגינים חדשים ועדכונים.
+> 👥 **[הצטרפו לקהילה](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)** · 📢 **[עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)**
+<!-- community-links:end -->
+
 ## English
 
 Open your building's entrance door from Apple Home. The plugin shows a Rozcom Smart Intercom door as a HomeKit lock.
@@ -9,6 +21,9 @@ Open your building's entrance door from Apple Home. The plugin shows a Rozcom Sm
 ### Installation
 1. In Homebridge UI open **Plugins**, search for `homebridge-rozcom-door` and click **Install**.
 2. Open the plugin **Settings**, add a door, fill in the fields, save, and restart Homebridge.
+
+
+> 💬 **Need help?** Ask in the [WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · 📢 [Follow the channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) for new plugins and updates.
 
 ### Settings
 | Field | Meaning |
@@ -55,6 +70,9 @@ If this plugin is useful to you, you can support its development: https://paypal
 1. ב-Homebridge UI עבור ל-**Plugins**, חפש `homebridge-rozcom-door` ולחץ **Install**.
 2. פתח את **Settings** של הפלאגין, הוסף דלת, מלא את השדות, שמור והפעל מחדש את Homebridge.
 
+
+> 💬 **צריכים עזרה?** שאלו ב[קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · 📢 [עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) לפלאגינים חדשים ועדכונים.
+
 ### הגדרות
 | שדה | משמעות |
 |---|---|
@@ -80,3 +98,17 @@ If this plugin is useful to you, you can support its development: https://paypal
 
 ### תמיכה
 אם הפלאגין שימושי לך, אפשר לתמוך בפיתוח שלו: https://paypal.me/orenasher
+
+<!-- community-links-footer:start -->
+## 💬 Community · קהילה
+
+**English** – Join **Apple Home Israel**, the smart-home community on WhatsApp: help with setup, questions, automation ideas, and news about new plugins and updates first.
+
+- 👥 [Join the WhatsApp community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+- 📢 [Follow the WhatsApp channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+
+**עברית** – הצטרפו לקהילת **בית חכם – Apple Home Israel** בוואטסאפ: עזרה בהתקנה, שאלות, רעיונות לאוטומציות, ושומעים ראשונים על פלאגינים חדשים ועדכונים.
+
+- 👥 [הצטרפו לקהילה בוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5)
+- 📢 [עקבו אחרי הערוץ בוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)
+<!-- community-links-footer:end -->
