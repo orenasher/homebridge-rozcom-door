@@ -66,8 +66,25 @@ If the intercom server can't be reached, Apple Home shows "No Response" instead 
 ### Moving from the old `accessories` setup
 Older versions were configured under `accessories`. That still works, but the log shows a warning. To move to the platform, put the same values in a `doors` entry (above) and remove the old accessory. Apple Home will treat it as a new lock (room, name and automations must be set again), so do it once.
 
-### Finding your values
-The values come from the MQTT traffic of the Rozcom app. Do this only for your own door, and keep your building ID and code private. Never publish them.
+### Finding your values (topic and payload)
+The Rozcom app does not show your building's `topic` and `payload`, but it sends them in plain text whenever you press the open-door button. You can read them with a free network-capture app on an Android phone (no root needed).
+
+> ⚠️ Do this only for your own door. The code opens the building entrance for anyone who has it, so keep your building number and code private. Never post them (also not in screenshots or when asking for help).
+
+**What you need:** an Android phone with the Rozcom app installed and signed in with your own phone number (a borrowed phone is fine), and the free app **PCAPdroid** (Google Play or F-Droid).
+
+1. Install **PCAPdroid** and open it.
+2. In the capture settings, choose **Rozcom** as the target app. (Menu names can differ a little between PCAPdroid versions.)
+3. Tap **Start** and accept the VPN request. It stays on the phone; nothing is sent anywhere.
+4. Open the Rozcom app and press the open-door button once.
+5. Go back to PCAPdroid and stop the capture. In **Connections**, find the connection to `62.219.14.161` on port `1883` (MQTT) and tap it.
+6. Open the **Payload** tab and switch to text view. If it is empty, turn on the **Full payload** option in the settings and repeat steps 3-5.
+7. In the text you will see two values: `Intercom/<number>/startcall` (the **topic**) and `openDoor1:<code>` (the **payload**). Copy them exactly. Upper and lower case matter.
+8. In Homebridge UI open the plugin **Settings**, add a door, paste the topic and the payload, save and restart Homebridge.
+
+If your connection goes to a different address than `62.219.14.161`, put that address in `mqttHost`.
+
+ℹ️ These Android steps follow how PCAPdroid works, and have not been confirmed on a real phone yet. If something is different for you, tell us in the community (links above). On an iPhone, capturing needs a Mac or a transparent proxy; the easiest way is an Android phone.
 
 ### Support
 If this plugin is useful to you, you can support its development: https://paypal.me/orenasher
@@ -103,8 +120,25 @@ If this plugin is useful to you, you can support its development: https://paypal
 ### מעבר מהגדרה ישנה תחת `accessories`
 גרסאות ישנות הוגדרו תחת `accessories`. זה עדיין עובד, אבל מופיעה אזהרה בלוג. למעבר לפלטפורמה, העתק את אותם ערכים לרשומה תחת `doors` (ראה למעלה) והסר את האביזר הישן. אפליקציית הבית תראה מנעול חדש (צריך להגדיר מחדש חדר, שם ואוטומציות), לכן עושים זאת פעם אחת.
 
-### איך מוצאים את הערכים
-הערכים נלקחים מתעבורת ה-MQTT של אפליקציית Rozcom. עשה זאת רק עבור הדלת שלך, ושמור את מספר הבניין והקוד בסוד. לעולם אל תפרסם אותם.
+### איך מוצאים את הערכים (topic ו-payload)
+אפליקציית Rozcom לא מציגה את ה-`topic` וה-`payload` של הבניין שלך, אבל היא שולחת אותם בטקסט גלוי בכל לחיצה על כפתור פתיחת הדלת. אפשר לקרוא אותם עם אפליקציה חינמית ללכידת תעבורה בטלפון אנדרואיד (בלי root).
+
+> ⚠️ עשה זאת רק עבור הדלת שלך. הקוד פותח את דלת הכניסה לכל מי שמחזיק בו, לכן שמור את מספר הבניין והקוד בסוד. לעולם אל תפרסם אותם (גם לא בצילומי מסך או כשמבקשים עזרה).
+
+**מה צריך:** טלפון אנדרואיד עם אפליקציית Rozcom מותקנת ומחוברת עם מספר הטלפון שלך (אפשר טלפון שמישהו מכיר, זה בסדר), והאפליקציה החינמית **PCAPdroid** (ב-Google Play או ב-F-Droid).
+
+1. התקן את **PCAPdroid** ופתח אותה.
+2. בהגדרות הלכידה בחר את **Rozcom** כאפליקציית היעד. (שמות התפריטים יכולים להיות שונים מעט בין גרסאות.)
+3. לחץ **Start** ואשר את בקשת ה-VPN. הכול נשאר בטלפון ושום דבר לא נשלח החוצה.
+4. פתח את אפליקציית Rozcom ולחץ פעם אחת על כפתור פתיחת הדלת.
+5. חזור ל-PCAPdroid ועצור את הלכידה. ב-**Connections** מצא את החיבור ל-`62.219.14.161` בפורט `1883` (MQTT) ולחץ עליו.
+6. פתח את הלשונית **Payload** ועבור לתצוגת טקסט. אם היא ריקה, הפעל בהגדרות את האפשרות **Full payload** וחזור על שלבים 3-5.
+7. בטקסט יופיעו שני ערכים: `Intercom/<מספר>/startcall` (ה-**topic**) ו-`openDoor1:<קוד>` (ה-**payload**). העתק אותם בדיוק. אותיות גדולות וקטנות חשובות.
+8. ב-Homebridge UI פתח את **Settings** של הפלאגין, הוסף דלת, הדבק את ה-topic ואת ה-payload, שמור והפעל מחדש את Homebridge.
+
+אם החיבור שלך הולך לכתובת אחרת מ-`62.219.14.161`, הכנס אותה בשדה `mqttHost`.
+
+ℹ️ שלבי האנדרואיד האלה מבוססים על אופן הפעולה של PCAPdroid, ועדיין לא אושרו על טלפון אמיתי. אם אצלך זה שונה, ספרו לנו בקהילה (הקישורים למעלה). באייפון הלכידה דורשת מק או פרוקסי שקוף, והדרך הקלה היא טלפון אנדרואיד.
 
 ### תמיכה
 אם הפלאגין שימושי לך, אפשר לתמוך בפיתוח שלו: https://paypal.me/orenasher

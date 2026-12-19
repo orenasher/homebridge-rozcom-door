@@ -25,11 +25,34 @@
 <!-- community-links:end -->
 <!-- whats-new:start -->
 <details class="oa-whats-new" open style="border:1px solid rgba(128,128,128,.35);border-left:4px solid #25d366;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45">
-  <summary style="cursor:pointer;font-weight:700;font-size:15px">📰 What's new in v1.2.5 · <bdi dir="rtl">מה חדש בגרסה 1.2.5</bdi></summary>
-  <ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0">🎨 <b>A nicer community banner in the settings screen</b> – the links at the top of the settings are now colorful buttons instead of plain text, led by a big <b>Follow the WhatsApp channel</b> button, with the WhatsApp community, Facebook group and page, and Telegram below it. Nothing changes in how the plugin works.</li></ul>
-  <ul dir="rtl" style="margin:8px 0 0;padding-right:20px;padding-left:0;text-align:right"><li style="margin:3px 0">🎨 <b>באנר קהילה יפה יותר במסך ההגדרות</b> – הקישורים בראש ההגדרות הם עכשיו כפתורים צבעוניים במקום טקסט רגיל, ובראשם כפתור גדול <b>עקבו אחרי ערוץ הוואטסאפ</b>, ומתחתיו הקהילה בוואטסאפ, הקבוצה והדף בפייסבוק והטלגרם. בפעולת הפלאגין לא השתנה כלום.</li></ul>
+  <summary style="cursor:pointer;font-weight:700;font-size:15px">📰 What's new in v1.2.6 · <bdi dir="rtl">מה חדש בגרסה 1.2.6</bdi></summary>
+  <ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0">🔑 <b>Step-by-step guide: how to find your topic and payload</b> – a new guide in the README and in the settings screen shows how to read the two values with the free PCAPdroid app on an Android phone, in English and Hebrew. Nothing changes in how the plugin works.</li></ul>
+  <ul dir="rtl" style="margin:8px 0 0;padding-right:20px;padding-left:0;text-align:right"><li style="margin:3px 0">🔑 <b>מדריך צעד-אחר-צעד: איך מוצאים את ה-topic וה-payload</b> – מדריך חדש ב-README ובמסך ההגדרות מראה איך לקרוא את שני הערכים עם האפליקציה החינמית PCAPdroid בטלפון אנדרואיד, באנגלית ובעברית. בפעולת הפלאגין לא השתנה כלום.</li></ul>
 </details>
 <!-- whats-new:end -->
+<!-- guide:start -->
+<details class="oa-guide" style="border:1px solid rgba(128,128,128,.35);border-left:4px solid #0b7a6b;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45">
+  <summary style="cursor:pointer;font-weight:700;font-size:15px">🔑 How to find your topic and payload · <bdi dir="rtl">איך מוצאים את ה-topic וה-payload</bdi></summary>
+  <p style="margin:8px 0 4px">The Rozcom app sends them in plain text when you press the open-door button. Read them with the free <b>PCAPdroid</b> app on an Android phone (no root). Only for your own door – keep the building number and code private.</p>
+  <ol style="margin:4px 0 8px;padding-left:20px">
+    <li>Install <b>PCAPdroid</b>, choose <b>Rozcom</b> as the target app and tap <b>Start</b> (accept the VPN request – it stays on the phone).</li>
+    <li>In the Rozcom app press the open-door button once, then stop the capture.</li>
+    <li>In <b>Connections</b> open the one to <code>62.219.14.161</code> port <code>1883</code> → <b>Payload</b> → text view (turn on <b>Full payload</b> if empty).</li>
+    <li>Copy <code>Intercom/&lt;number&gt;/startcall</code> (topic) and <code>openDoor1:&lt;code&gt;</code> (payload) exactly – case matters – into a door below.</li>
+  </ol>
+  <p style="margin:0 0 6px;opacity:.85;font-size:13px">The full guide is in the README on GitHub. These Android steps have not been confirmed on a real phone yet – tell us in the community if something differs.</p>
+  <div dir="rtl" style="text-align:right;border-top:1px solid rgba(128,128,128,.3);padding-top:8px">
+    <p style="margin:0 0 4px">אפליקציית Rozcom שולחת אותם בטקסט גלוי כשלוחצים על כפתור פתיחת הדלת. קוראים אותם עם האפליקציה החינמית <b>PCAPdroid</b> בטלפון אנדרואיד (בלי root). רק עבור הדלת שלך – שמור את מספר הבניין והקוד בסוד.</p>
+    <ol style="margin:4px 0 8px;padding-right:20px;padding-left:0">
+      <li>התקן את <b>PCAPdroid</b>, בחר את <b>Rozcom</b> כאפליקציית היעד ולחץ <b>Start</b> (אשר את בקשת ה-VPN – הכול נשאר בטלפון).</li>
+      <li>באפליקציית Rozcom לחץ פעם אחת על כפתור פתיחת הדלת, ואז עצור את הלכידה.</li>
+      <li>ב-<b>Connections</b> פתח את החיבור ל-<code>62.219.14.161</code> פורט <code>1883</code> ← <b>Payload</b> ← תצוגת טקסט (אם ריק – הפעל <b>Full payload</b>).</li>
+      <li>העתק את <code>Intercom/&lt;מספר&gt;/startcall</code> (topic) ואת <code>openDoor1:&lt;קוד&gt;</code> (payload) בדיוק – אותיות גדולות וקטנות חשובות – לדלת למטה.</li>
+    </ol>
+    <p style="margin:0;opacity:.85;font-size:13px">המדריך המלא נמצא ב-README ב-GitHub. שלבי האנדרואיד עדיין לא אושרו על טלפון אמיתי – ספרו לנו בקהילה אם משהו שונה.</p>
+  </div>
+</details>
+<!-- guide:end -->
 <script>
   // the regular settings form, right below the banner
   homebridge.showSchemaForm();

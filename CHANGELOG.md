@@ -1,5 +1,10 @@
 # Changelog · מה חדש
 
+## 1.2.6
+
+- 🔑 **Step-by-step guide: how to find your topic and payload** – a new guide in the README and in the settings screen shows how to read the two values with the free PCAPdroid app on an Android phone, in English and Hebrew. Nothing changes in how the plugin works.
+- 🔑 **מדריך צעד-אחר-צעד: איך מוצאים את ה-topic וה-payload** – מדריך חדש ב-README ובמסך ההגדרות מראה איך לקרוא את שני הערכים עם האפליקציה החינמית PCAPdroid בטלפון אנדרואיד, באנגלית ובעברית. בפעולת הפלאגין לא השתנה כלום.
+
 ## 1.2.5
 
 - 🎨 **A nicer community banner in the settings screen** – the links at the top of the settings are now colorful buttons instead of plain text, led by a big **Follow the WhatsApp channel** button, with the WhatsApp community, Facebook group and page, and Telegram below it. Nothing changes in how the plugin works.
