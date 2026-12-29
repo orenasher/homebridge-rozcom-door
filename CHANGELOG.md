@@ -1,5 +1,10 @@
 # Changelog · מה חדש
 
+## 1.2.7
+
+- 🆕 **New plugin icon** – a new, original door-and-keyhole icon, ready for the plugin's icon request. No change in how the plugin works.
+- 🆕 **אייקון חדש לפלאגין** – אייקון מקורי חדש של דלת עם חור מנעול, מוכן לבקשת האייקון של הפלאגין. בפעולת הפלאגין לא השתנה כלום.
+
 ## 1.2.6
 
 - 🔑 **Step-by-step guide: how to find your topic and payload** – a new guide in the README and in the settings screen shows how to read the two values with the free PCAPdroid app on an Android phone, in English and Hebrew. Nothing changes in how the plugin works.
