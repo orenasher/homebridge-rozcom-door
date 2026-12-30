@@ -57,6 +57,7 @@ class Broker {
       connectTimeout: CONNECT_TIMEOUT_MS,
       reconnectPeriod: 5000,
       keepalive: 30,
+      queueQoSZero: false, // never keep an open command for later
     });
     client.on('connect', () => {
       if (this.offline) this.log('MQTT broker is reachable again');
@@ -70,27 +71,46 @@ class Broker {
     return client;
   }
 
-  // Resolves once the message was handed to the broker. Rejects if the broker is not
-  // reachable in time. The message is never queued, so a door can't open late by itself.
+  // Resolves once the broker surely has the message: a ping goes right behind it on the same
+  // connection, so an answer to the ping means that the message arrived too. Rejects if that
+  // does not happen in time. The message is sent once and never queued or repeated, so a door
+  // can't open late by itself.
   publish(topic, payload) {
     const client = this.ensure();
     return new Promise((resolve, reject) => {
       let done = false;
+      let sent = false;
+      const onPacket = (packet) => {
+        if (sent && packet.cmd === 'pingresp') finish();
+      };
+      const onClose = () => {
+        if (sent) finish(new Error('the connection was lost before the MQTT broker confirmed the command'));
+      };
       const send = () => {
-        client.publish(topic, payload, { qos: 0 }, (err) => finish(err));
+        client.on('packetreceive', onPacket);
+        client.on('close', onClose);
+        client.publish(topic, payload, { qos: 0 }, (err) => {
+          if (err) { finish(err); return; }
+          if (done) return;
+          sent = true;
+          client.sendPing();
+        });
       };
       const finish = (err) => {
         if (done) return;
         done = true;
         clearTimeout(timer);
         client.removeListener('connect', send);
+        client.removeListener('packetreceive', onPacket);
+        client.removeListener('close', onClose);
         if (err) reject(err);
         else resolve();
       };
-      const timer = setTimeout(
-        () => finish(new Error('timed out waiting for the MQTT broker')),
-        CONNECT_TIMEOUT_MS,
-      );
+      const timer = setTimeout(() => {
+        finish(new Error(sent ? 'the MQTT broker did not confirm the command' : 'timed out waiting for the MQTT broker'));
+        // a connection that looks open but does not answer: start a new one for the next try
+        if (sent && client.stream) client.stream.destroy();
+      }, CONNECT_TIMEOUT_MS);
       if (client.connected) send();
       else client.once('connect', send);
     });
@@ -116,13 +136,14 @@ class Door {
     this.settings = settings;
     this.service = service;
     this.timer = null;
+    this.open = false;
     const { Characteristic } = api.hap;
 
     service.setCharacteristic(Characteristic.Name, settings.name);
     service.getCharacteristic(Characteristic.LockCurrentState)
-      .onGet(() => Characteristic.LockCurrentState.SECURED);
+      .onGet(() => (this.open ? Characteristic.LockCurrentState.UNSECURED : Characteristic.LockCurrentState.SECURED));
     service.getCharacteristic(Characteristic.LockTargetState)
-      .onGet(() => Characteristic.LockTargetState.SECURED)
+      .onGet(() => (this.open ? Characteristic.LockTargetState.UNSECURED : Characteristic.LockTargetState.SECURED))
       .onSet((value) => this.setTarget(value));
   }
 
@@ -141,9 +162,11 @@ class Door {
       throw new HapStatusError(HAPStatus.SERVICE_COMMUNICATION_FAILURE);
     }
 
+    this.open = true;
     this.service.updateCharacteristic(Characteristic.LockCurrentState, Characteristic.LockCurrentState.UNSECURED);
     clearTimeout(this.timer);
     this.timer = setTimeout(() => {
+      this.open = false;
       this.service.updateCharacteristic(Characteristic.LockCurrentState, Characteristic.LockCurrentState.SECURED);
       this.service.updateCharacteristic(Characteristic.LockTargetState, Characteristic.LockTargetState.SECURED);
     }, unlockSeconds * 1000);
@@ -173,7 +196,26 @@ class RozcomDoorPlatform {
     const list = Array.isArray(this.config.doors) ? [...this.config.doors] : [];
     // A door written straight into the platform block (like the old accessory setup).
     if (this.config.topic && this.config.payload) list.unshift(this.config);
-    return list.filter((d) => d && d.topic && d.payload).map(doorSettings);
+    const complete = list.filter((d) => d && text(d.topic) && text(d.payload));
+    // A door that was started but misses its topic or payload (an empty new row does not count).
+    this.incomplete = list.filter((d) => d && !complete.includes(d) && (text(d.topic) || text(d.payload)));
+    for (const d of this.incomplete) this.log.warn(`${text(d.name) || 'A door'}: the ${text(d.topic) ? 'payload' : 'topic'} is missing, so this door does not work. Fill it in the plugin settings.`);
+    return complete.map(doorSettings);
+  }
+
+  // Shows "No Response" for accessories that are kept but that nothing controls right now.
+  noResponse(accessory) {
+    const { Service, HapStatusError, HAPStatus } = this.api.hap;
+    const fail = () => new HapStatusError(HAPStatus.SERVICE_COMMUNICATION_FAILURE);
+    for (const service of accessory.services) {
+      if (service.UUID === Service.AccessoryInformation.UUID) continue;
+      for (const c of service.characteristics || []) {
+        if (c.displayName === 'Name' || c.displayName === 'Configured Name') continue;
+        c.onGet(() => { throw fail(); });
+        c.onSet(() => { throw fail(); });
+        c.updateValue(fail());
+      }
+    }
   }
 
   setUp() {
@@ -208,6 +250,12 @@ class RozcomDoorPlatform {
     }
 
     const stale = [...this.cached.values()].filter((a) => !keep.has(a.UUID));
+    // A field that was cleared by mistake must not remove the door (and its room and automations).
+    if (stale.length && this.incomplete.length) {
+      this.log.warn(`${stale.length} door(s) were kept in Apple Home because a door in the settings is not complete.`);
+      stale.forEach((a) => this.noResponse(a));
+      return;
+    }
     if (stale.length) api.unregisterPlatformAccessories(PLUGIN_NAME, ALIAS, stale);
   }
 }

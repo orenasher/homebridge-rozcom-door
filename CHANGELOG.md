@@ -1,5 +1,12 @@
 # Changelog · מה חדש
 
+## 1.2.9
+
+- 🚪 **"Open" only when it really arrived** – the door is shown as open only after the Rozcom server confirmed that it got the command. If there is no answer, Apple Home shows "No Response". The command is still sent once, and never late.
+- 🛟 **A mistake in the settings no longer removes a door** – if the topic or payload of a door is cleared by accident, the door stays in Apple Home with its room and automations, and works again when the field is filled in.
+- 🚪 **"נפתח" רק כשהפקודה באמת הגיעה** – הדלת מוצגת כפתוחה רק אחרי שהשרת של Rozcom אישר שקיבל את הפקודה. אם אין תשובה, אפליקציית הבית מציגה "לא מגיב". הפקודה עדיין נשלחת פעם אחת בלבד, ואף פעם לא באיחור.
+- 🛟 **טעות בהגדרות כבר לא מוחקת דלת** – אם שדה ה-topic או ה-payload של דלת נמחק בטעות, הדלת נשארת באפליקציית הבית עם החדר והאוטומציות, וחוזרת לעבוד כשממלאים את השדה.
+
 ## 1.2.8
 
 - 📢 **A bigger WhatsApp channel banner** – the **Apple Home Israel WhatsApp channel** is now big at the very top of the settings screen and the guide, and every link has its network's own logo: WhatsApp, Facebook, Telegram, Instagram and TikTok. Nothing changes in how the plugin works.
